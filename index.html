@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 Chemistry MCQ Test</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#ececec;
+    padding:20px;
+}
+
+h1,h2,h3{
+    text-align:center;
+}
+
+.question{
+    background:white;
+    padding:18px;
+    margin:18px 0;
+    border-radius:12px;
+    box-shadow:0 0 6px gray;
+}
+
+.correct{
+    border:3px solid green;
+}
+
+.wrong{
+    border:3px solid red;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#2a9d8f;
+    color:white;
+    cursor:pointer;
+}
+
+#result{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>ICSE Class 8 Chemistry</h1>
+<h2>Matter, Elements and Compounds</h2>
+<h3>70 MCQs</h3>
+
+<form id="quizForm"></form>
+
+<button type="button" onclick="submitQuiz()">Submit Test</button>
+
+<div id="result"></div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. Anything that occupies space and has mass is called:",
+o:["Atom","Matter","Element","Compound"],
+a:"Matter"
+},
+
+{
+q:"2. Matter exists in how many common states?",
+o:["2","3","4","5"],
+a:"3"
+},
+
+{
+q:"3. Solid has:",
+o:["Fixed shape and volume","Only fixed shape","Only fixed volume","Neither"],
+a:"Fixed shape and volume"
+},
+
+{
+q:"4. Liquid has:",
+o:["Fixed shape","Fixed volume","No volume","No mass"],
+a:"Fixed volume"
+},
+
+{
+q:"5. Gas has:",
+o:["Fixed shape","Fixed volume","Neither fixed shape nor volume","Only shape"],
+a:"Neither fixed shape nor volume"
+},
+
+{
+q:"6. Smallest particle of matter is:",
+o:["Cell","Atom","Molecule","Electron"],
+a:"Atom"
+},
+
+{
+q:"7. An element is made up of:",
+o:["Different atoms","Same kind of atoms","Cells","Compounds"],
+a:"Same kind of atoms"
+},
+
+{
+q:"8. Oxygen is an example of:",
+o:["Compound","Mixture","Element","Solution"],
+a:"Element"
+},
+
+{
+q:"9. Water is an example of:",
+o:["Element","Mixture","Compound","Gas"],
+a:"Compound"
+},
+
+{
+q:"10. Chemical symbol of oxygen is:",
+o:["Ox","O","Og","Om"],
+a:"O"
+},
+
+{
+q:"11. Chemical symbol of hydrogen is:",
+o:["Hy","H","Hg","Hd"],
+a:"H"
+},
+
+{
+q:"12. Chemical symbol of iron is:",
+o:["Ir","Fe","In","I"],
+a:"Fe"
+},
+
+{
+q:"13. Chemical symbol of sodium is:",
+o:["S","Na","So","Sn"],
+a:"Na"
+},
+
+{
+q:"14. The formula of water is:",
+o:["HO","H₂O","H₂O₂","OH"],
+a:"H₂O"
+},
+
+{
+q:"15. Carbon dioxide formula is:",
+o:["CO","CO₂","C₂O","CaO"],
+a:"CO₂"
+},
+
+{
+q:"16. Molecules of element contain:",
+o:["Different atoms","Same atoms","No atoms","Only metals"],
+a:"Same atoms"
+},
+
+{
+q:"17. Molecules of compounds contain:",
+o:["Same atoms","Different atoms","Only gases","No atoms"],
+a:"Different atoms"
+},
+
+{
+q:"18. Which is a metal?",
+o:["Oxygen","Hydrogen","Iron","Nitrogen"],
+a:"Iron"
+},
+
+{
+q:"19. Which is a non-metal?",
+o:["Copper","Iron","Sulphur","Aluminium"],
+a:"Sulphur"
+},
+
+{
+q:"20. The particles in solids are:",
+o:["Far apart","Closely packed","Very loose","Moving freely"],
+a:"Closely packed"
+},
+
+{
+q:"21. The particles in gases are:",
+o:["Closely packed","Fixed","Far apart","Touching"],
+a:"Far apart"
+},
+
+{
+q:"22. Conversion of solid to liquid is called:",
+o:["Boiling","Freezing","Melting","Condensation"],
+a:"Melting"
+},
+
+{
+q:"23. Conversion of liquid to gas is called:",
+o:["Freezing","Evaporation","Condensation","Melting"],
+a:"Evaporation"
+},
+
+{
+q:"24. Conversion of gas to liquid is called:",
+o:["Evaporation","Condensation","Melting","Sublimation"],
+a:"Condensation"
+},
+
+{
+q:"25. Conversion of liquid to solid is called:",
+o:["Freezing","Boiling","Melting","Sublimation"],
+a:"Freezing"
+},
+
+{
+q:"26. Which state of matter can flow easily?",
+o:["Solid","Liquid","Gas","Both liquid and gas"],
+a:"Both liquid and gas"
+},
+
+{
+q:"27. The process where solid changes directly into gas is:",
+o:["Melting","Freezing","Sublimation","Condensation"],
+a:"Sublimation"
+},
+
+{
+q:"28. Dry ice changes directly into:",
+o:["Liquid","Gas","Solid","Water"],
+a:"Gas"
+},
+
+{
+q:"29. Which is a compound?",
+o:["Iron","Oxygen","Water","Nitrogen"],
+a:"Water"
+},
+
+{
+q:"30. Air is an example of:",
+o:["Element","Compound","Mixture","Metal"],
+a:"Mixture"
+},
+
+{
+q:"31. Brass is a mixture of:",
+o:["Copper and zinc","Iron and carbon","Gold and silver","Copper and iron"],
+a:"Copper and zinc"
+},
+
+{
+q:"32. Elements are classified into:",
+o:["Solids and liquids","Metals and non-metals","Liquids and gases","Compounds only"],
+a:"Metals and non-metals"
+},
+
+{
+q:"33. Which is lustrous?",
+o:["Sulphur","Coal","Copper","Wood"],
+a:"Copper"
+},
+
+{
+q:"34. Metals are generally:",
+o:["Poor conductors","Brittle","Good conductors","Soft"],
+a:"Good conductors"
+},
+
+{
+q:"35. Non-metals are generally:",
+o:["Good conductors","Malleable","Poor conductors","Lustrous"],
+a:"Poor conductors"
+},
+
+{
+q:"36. Which is a liquid metal?",
+o:["Iron","Mercury","Copper","Silver"],
+a:"Mercury"
+},
+
+{
+q:"37. Which gas is essential for breathing?",
+o:["Hydrogen","Nitrogen","Oxygen","Carbon dioxide"],
+a:"Oxygen"
+},
+
+{
+q:"38. Symbol of gold is:",
+o:["Gd","Go","Au","Ag"],
+a:"Au"
+},
+
+{
+q:"39. Symbol of silver is:",
+o:["Si","Ag","Au","Sv"],
+a:"Ag"
+},
+
+{
+q:"40. Which is NOT matter?",
+o:["Water","Air","Heat","Wood"],
+a:"Heat"
+},
+
+{
+q:"41. Atoms combine to form:",
+o:["Cells","Molecules","Tissues","Organs"],
+a:"Molecules"
+},
+
+{
+q:"42. Molecule of oxygen is:",
+o:["O","O₂","O₃","H₂O"],
+a:"O₂"
+},
+
+{
+q:"43. Molecule of hydrogen is:",
+o:["H","H₂","H₂O","HO"],
+a:"H₂"
+},
+
+{
+q:"44. Which has maximum intermolecular space?",
+o:["Solid","Liquid","Gas","All equal"],
+a:"Gas"
+},
+
+{
+q:"45. Solids are difficult to compress because particles are:",
+o:["Far apart","Closely packed","Liquid","Hot"],
+a:"Closely packed"
+},
+
+{
+q:"46. Which of these is brittle?",
+o:["Iron","Copper","Sulphur","Aluminium"],
+a:"Sulphur"
+},
+
+{
+q:"47. A pure substance made of two or more elements is:",
+o:["Mixture","Compound","Solution","Metal"],
+a:"Compound"
+},
+
+{
+q:"48. Which is a homogeneous mixture?",
+o:["Oil and water","Air","Sand and iron","Soil"],
+a:"Air"
+},
+
+{
+q:"49. Which is an alloy?",
+o:["Water","Copper","Brass","Oxygen"],
+a:"Brass"
+},
+
+{
+q:"50. Non-metals are generally:",
+o:["Sonorous","Ductile","Brittle","Malleable"],
+a:"Brittle"
+},
+
+{
+q:"51. Which is sonorous?",
+o:["Sulphur","Wood","Iron","Plastic"],
+a:"Iron"
+},
+
+{
+q:"52. The process of changing gas into solid directly is:",
+o:["Condensation","Deposition","Melting","Freezing"],
+a:"Deposition"
+},
+
+{
+q:"53. Which of these is not a metal?",
+o:["Gold","Iron","Copper","Carbon"],
+a:"Carbon"
+},
+
+{
+q:"54. Metals can be beaten into sheets. This property is called:",
+o:["Ductility","Malleability","Brittleness","Hardness"],
+a:"Malleability"
+},
+
+{
+q:"55. Metals can be drawn into wires. This property is:",
+o:["Malleability","Ductility","Lustre","Sonority"],
+a:"Ductility"
+},
+
+{
+q:"56. Which is the hardest natural substance?",
+o:["Iron","Diamond","Gold","Copper"],
+a:"Diamond"
+},
+
+{
+q:"57. Which is a gaseous element?",
+o:["Iron","Sulphur","Nitrogen","Copper"],
+a:"Nitrogen"
+},
+
+{
+q:"58. Which state of matter has definite volume but no definite shape?",
+o:["Solid","Liquid","Gas","None"],
+a:"Liquid"
+},
+
+{
+q:"59. Which state of matter fills the container completely?",
+o:["Solid","Liquid","Gas","None"],
+a:"Gas"
+},
+
+{
+q:"60. Which of these is a physical change?",
+o:["Burning paper","Rusting","Melting ice","Cooking food"],
+a:"Melting ice"
+},
+
+{
+q:"61. Which of these is a chemical change?",
+o:["Melting","Freezing","Rusting","Boiling"],
+a:"Rusting"
+},
+
+{
+q:"62. Which is not an element?",
+o:["Iron","Water","Copper","Oxygen"],
+a:"Water"
+},
+
+{
+q:"63. Water contains:",
+o:["Hydrogen only","Oxygen only","Hydrogen and oxygen","Nitrogen"],
+a:"Hydrogen and oxygen"
+},
+
+{
+q:"64. Which is an example of sublimation?",
+o:["Ice melting","Camphor changing into gas","Water boiling","Milk freezing"],
+a:"Camphor changing into gas"
+},
+
+{
+q:"65. Molecules are formed due to combination of:",
+o:["Cells","Atoms","Tissues","Compounds"],
+a:"Atoms"
+},
+
+{
+q:"66. Which metal is used in electric wires?",
+o:["Sulphur","Copper","Carbon","Phosphorus"],
+a:"Copper"
+},
+
+{
+q:"67. Which non-metal is used in pencils?",
+o:["Sulphur","Graphite","Oxygen","Nitrogen"],
+a:"Graphite"
+},
+
+{
+q:"68. Which property allows metals to make sound when struck?",
+o:["Lustre","Sonority","Ductility","Malleability"],
+a:"Sonority"
+},
+
+{
+q:"69. Which is the lightest gas?",
+o:["Oxygen","Nitrogen","Hydrogen","Carbon dioxide"],
+a:"Hydrogen"
+},
+
+{
+q:"70. The study of matter and its changes is called:",
+o:["Physics","Biology","Chemistry","Geology"],
+a:"Chemistry"
+}
+
+];
+
+const form=document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+
+let div=document.createElement("div");
+div.className="question";
+div.id="q"+index;
+
+let html=`<p><b>${item.q}</b></p>`;
+
+item.o.forEach(option=>{
+
+html += `
+<label>
+<input type="radio" name="q${index}" value="${option}">
+${option}
+</label><br>
+`;
+
+});
+
+div.innerHTML=html;
+form.appendChild(div);
+
+});
+
+function submitQuiz(){
+
+let score=0;
+
+questions.forEach((item,index)=>{
+
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+let box=document.getElementById("q"+index);
+
+box.classList.remove("correct","wrong");
+
+if(selected){
+
+if(selected.value===item.a){
+
+score++;
+box.classList.add("correct");
+
+}
+else{
+
+box.classList.add("wrong");
+
+}
+
+}
+else{
+
+box.classList.add("wrong");
+
+}
+
+});
+
+let percentage=((score/70)*100).toFixed(2);
+
+document.getElementById("result").innerHTML=`
+<h2>Result</h2>
+<p><b>Total Marks:</b> ${score}/70</p>
+<p><b>Percentage:</b> ${percentage}%</p>
+<p>🟢 Green = Correct | 🔴 Red = Wrong</p>
+`;
+
+window.scrollTo(0,document.body.scrollHeight);
+
+}
+
+</script>
+
+</body>
+</html>
